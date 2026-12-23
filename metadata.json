@@ -1,0 +1,6 @@
+{
+  "name": "PKR EARN PAKISTAN",
+  "description": "PKR EARN PAKISTAN — VIP Member Earnings, Plans, Deposits, Withdrawals & Admin Management Platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
