@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --vip-white: #FFFFFF;
+    --vip-ivory: #FAF9F6;
+    --vip-gold: #D4AF37;
+    --vip-light-gold: #F3D778;
+    --vip-champagne: #E8D5A3;
+    --vip-charcoal: #252525;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  html[dir="rtl"] body {
+    font-family: 'Noto Nastaliq Urdu', 'Plus Jakarta Sans', serif;
+    line-height: 2;
+  }
+
+  .font-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  html[dir="rtl"] .font-display {
+    font-family: 'Noto Nastaliq Urdu', 'Cormorant Garamond', serif;
+  }
+
+  .font-mono-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.vip-gold-gradient {
+  background: linear-gradient(135deg, #D4AF37 0%, #F3D778 50%, #C59B27 100%);
+}
+
+.vip-gold-gradient-hover:hover {
+  background: linear-gradient(135deg, #C59B27 0%, #E8C75A 50%, #B38A1E 100%);
+}
+
+.vip-surface {
+  background-color: #FFFFFF;
+  border: 1px solid #E8D5A3;
+}
+
+.vip-ivory-surface {
+  background-color: #FAF9F6;
+  border: 1px solid #E8D5A3;
+}
+
+/* Very slow, smooth right-to-left promotional marquee */
+@keyframes vip-marquee-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.vip-marquee-track {
+  animation: vip-marquee-rtl 52s linear infinite;
+  will-change: transform;
+}
+
+.vip-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF9F6;
+}
+::-webkit-scrollbar-thumb {
+  background: #E8D5A3;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D4AF37;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .vip-marquee-track {
+    animation: none !important;
+    width: auto;
+    flex-wrap: wrap;
+  }
+}
